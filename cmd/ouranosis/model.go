@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/unmango/game/num"
 
 	"github.com/unstoppablemango/ouranosis/pkg/character"
@@ -123,7 +123,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.away, m.pendingAway = msg.gained, false
 		}
 		return m, m.schedule()
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		return m.handleKey(msg)
 	}
 	if m.screen == screenCreate {
@@ -134,7 +134,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+func (m model) handleKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	if msg.String() == "ctrl+c" {
 		return m, tea.Sequence(m.persist(), tea.Quit)
 	}
@@ -295,7 +295,7 @@ func (m model) persist() tea.Cmd {
 	}
 }
 
-func (m model) View() string {
+func (m model) View() tea.View {
 	var b strings.Builder
 	switch m.screen {
 	case screenCreate:
@@ -335,5 +335,7 @@ func (m model) View() string {
 	if m.err != nil {
 		b.WriteString("\n\n" + errStyle.Render(m.err.Error()))
 	}
-	return b.String() + "\n"
+	v := tea.NewView(b.String() + "\n")
+	v.AltScreen = true
+	return v
 }
