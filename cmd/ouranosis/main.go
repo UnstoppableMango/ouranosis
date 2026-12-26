@@ -9,7 +9,7 @@ import (
 	"log"
 	"os"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
 
 	"github.com/unstoppablemango/ouranosis/pkg/character"
 	"github.com/unstoppablemango/ouranosis/pkg/game"
@@ -32,7 +32,7 @@ func main() {
 	}
 
 	m := newModel(game.New(*server), *savePath, ch)
-	if _, err := tea.NewProgram(m, tea.WithAltScreen()).Run(); err != nil {
+	if _, err := tea.NewProgram(m).Run(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
