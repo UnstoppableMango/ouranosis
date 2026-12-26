@@ -8,7 +8,8 @@ require (
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.4.1
 	charm.land/lipgloss/v2 v2.1.1
-	connectrpc.com/connect v1.21.1
+	connectrpc.com/connect v1.21.0
+	connectrpc.com/connect/v2 v2.2.0
 	github.com/onsi/ginkgo/v2 v2.38.0
 	github.com/onsi/gomega v1.46.0
 	github.com/unmango/game v0.0.1-alpha.1.0.20261002041100-abb7bd6c6179
