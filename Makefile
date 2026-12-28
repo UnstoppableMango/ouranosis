@@ -33,3 +33,7 @@ arch-check:
 
 arch-build:
 	nix build .#architecture
+
+# Throwaway prototype of a stat-driven fight; needs no server.
+fight:
+	go run ./cmd/fight-prototype ${ARGS}
